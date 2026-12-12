@@ -1,9 +1,17 @@
 # Estado para retomar el desarrollo
 
-## 3 de diciembre de 2026 · Distribución de skills por agente
+Al retomar, leé primero los [lineamientos originales](../contexto-inicial-me.md). Consultá los [acuerdos sobre el stack](../memory/proyecto.md#stack-de-referencia) para distinguir los cambios aprobados de las decisiones pendientes.
 
-**Resultado.** La [entrada del proyecto](../../AGENTS.md) y las cuatro guías de área remiten a la [distribución por agente](../skills-por-agente.md). El flujo combina las skills compartidas y las del perfil vigente cuando se cumple la condición del selector. Las decisiones técnicas abiertas siguen en los [acuerdos del proyecto](../memory/proyecto.md).
+## 12 de diciembre de 2026 · Ejecutor único
 
-**Verificación.** Se contrastó la lista completa de skills elegibles de cada uno de los siete perfiles con las reglas del selector y el inventario de 34 paquetes. Los dos paquetes inactivos quedaron fuera de todos los perfiles. Queda por observar la selección durante una funcionalidad real que cruce varias áreas.
+**Resultado.** La [entrada del proyecto](../../AGENTS.md) dirige al [flujo de trabajo](../workflow.md). Un mismo ejecutor conserva el objetivo y consulta las [skills por tarea](../skills-por-tarea.md) cada vez que cambia de operación. Las cuatro guías de área aplican este criterio. Se retiraron los tres borradores de instrucciones.
 
-**Al retomar.** Si el usuario trae una tarea concreta, partir de ella. Si pide continuar con la definición del producto, recuperar su prioridad para el primer incremento y acordar un resultado observable. Por ejemplo, si eligiera empezar por el perfil, definir qué información necesita un dueño para evaluar el servicio antes de diseñar la pantalla.
+## 12 de diciembre de 2026 · Documentación del proyecto
+
+Se incorporó `github-readme-generator` a la tabla de tareas. Los README de la [raíz](../../README.md), [frontend](../../frontend/README.md), [backend](../../backend/README.md) y [harness](../README.md) describen el estado actual y el recorrido propuesto. El [catálogo](../../docs/skills-del-proyecto.md) reúne las 21 skills principales. Al implementar el cliente y el servicio, documentar en cada README los pasos de ejecución local que se hayan comprobado.
+
+## 12 de diciembre de 2026 · Plan de desarrollo
+
+El [plan de trabajo](../../docs/plan-de-trabajo.md) propone comparar dos perfiles, conectar la web con el servidor y la base, y probar un pedido entre dos cuentas. El caso por horas y la respuesta dentro de la web son propuestas. Todavía no hay código de aplicación en frontend ni backend.
+
+**Al retomar el plan**, confirmar la modalidad y hasta dónde llega el primer recorrido. Con el caso elegido, definir dónde se presta el cuidado y qué información permite al dueño elegir entre dos perfiles ficticios. Usar esa comparación para validar el primer boceto.

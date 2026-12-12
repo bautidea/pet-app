@@ -4,14 +4,14 @@ Aplicá las [instrucciones de la raíz](../AGENTS.md) al trabajo dentro de `fron
 
 ## Pantallas y estado
 
-Consultá la fila **Frontend** de la [distribución por agente](../harness/skills-por-agente.md#perfiles-y-skills-de-especialidad). Para crear una pantalla aplicá `frontend-design`. Al editar TSX, aplicá `typescript-best-practices`. Para comprobar el recorrido local en el navegador, usá `webapp-testing`. Cada etapa incorpora las skills compartidas que le correspondan.
+Consultá las [skills por tarea](../harness/skills-por-tarea.md) al pasar del diseño a la implementación y a la verificación. Combiná las condiciones de interfaz, lenguaje e integración que correspondan al cambio. Por ejemplo, corregir un tipo en un archivo TSX requiere revisar TypeScript aunque el aspecto de la pantalla siga igual.
 
-- Para diseñar una interacción, usá el selector con el rol UX. Al pasar a código, aplicá las entradas de frontend correspondientes a los archivos y componentes que realmente toques. Si se adopta shadcn/ui, revisá primero los componentes configurados en el proyecto.
-- Mantené junto al componente el estado de una interacción simple, como una sección expandida. Si se elige el stack propuesto, React Hook Form administrará la edición y validación del formulario, TanStack Query la lectura y actualización de datos del servidor, y Zustand el estado propio del cliente que requiera coordinación compleja. Evitá mantener dos copias editables del mismo perfil.
-- Si se adopta TypeScript, modelá los estados que la pantalla puede mostrar y validá los datos externos al recibirlos. Usá las capacidades del navegador y los componentes existentes antes de agregar paquetes.
+- Al trabajar con shadcn/ui, revisá primero los componentes configurados en el proyecto.
+- Mantené junto al componente el estado de una interacción simple, como una sección expandida. Usá React Hook Form para editar y validar formularios y TanStack Query para leer y actualizar datos del servidor. Reservá Zustand para estado exclusivo del cliente cuando la interacción sea compleja o el caso quede fuera del alcance de TanStack Query. Evitá mantener dos copias editables del mismo perfil.
+- En TypeScript, modelá los estados que la pantalla puede mostrar y validá los datos externos al recibirlos. Usá las capacidades del navegador y los componentes existentes antes de agregar paquetes.
 
 ## Integración y verificación
 
-Cuando la pantalla consuma una API, revisá con [backend](../backend/AGENTS.md) los campos, los permisos y los errores esperados. Reutilizá el cliente HTTP del proyecto si existe y mantené la configuración pública de conexión fuera de los componentes. Las credenciales privadas pertenecen al servidor.
+Cuando la pantalla consuma una API, seguí la [guía de backend](../backend/AGENTS.md#api-y-reglas-de-negocio) y contrastá los campos, permisos y errores esperados con el contrato HTTP. Reutilizá el cliente HTTP del proyecto si existe y mantené la configuración pública de conexión fuera de los componentes. Las credenciales privadas pertenecen al servidor.
 
 Comprobá el resultado visible con datos ficticios en un navegador local. Para una lista remota, distinguí la carga, los resultados, la lista vacía y un fallo de red. Para una interacción, comprobá que se pueda completar con teclado y en una pantalla angosta. Ejecutá las comprobaciones de tipos, pruebas o lint disponibles que cubran el cambio. Si el entregable es sólo un diseño, indicá qué comportamiento requerirá verificación al implementarlo.

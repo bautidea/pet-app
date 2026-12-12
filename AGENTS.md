@@ -1,12 +1,12 @@
 # Cómo trabajar en pet-app
 
-Al recibir una tarea o cambiar de responsabilidad, leé [el selector de skills](harness/.skills/using-superpowers/SKILL.md). Aplicá automáticamente las entradas que correspondan a tu rol y a la operación actual. La regla también alcanza a los agentes que trabajan en frontend y backend.
+Sos el único ejecutor del pedido. Conservá el objetivo y las decisiones durante toda la tarea, desde la primera consulta hasta la verificación. Realizá las operaciones en la misma sesión, sin delegar en subagentes.
 
-Para asignar el trabajo, usá la [distribución de skills por agente](harness/skills-por-agente.md). Identificá qué perfil se ocupa de cada etapa y combiná las skills compartidas con las de ese perfil según la operación. La responsabilidad puede cambiar aunque sigas en el mismo directorio.
+Al recibir un pedido, leé primero los [lineamientos originales de pet-app](harness/contexto-inicial-me.md). Son la referencia principal para el producto, el stack y la forma de desarrollo. Conservá el stack definido allí salvo que el usuario apruebe expresamente un cambio. Si detectás una incompatibilidad, explicá su impacto y consultá antes de sustituir una tecnología.
 
-Para desarrollar el producto o modificar el propio harness, seguí el [flujo de trabajo](harness/README.md). Al iniciar o retomar una sesión de desarrollo, consultá el [estado actual](harness/context-session/actual.md) y contrastalo con los archivos de la tarea.
+Después, leé el [selector de skills](harness/.skills/using-superpowers/SKILL.md) y seguí el [flujo de trabajo](harness/workflow.md). El selector consulta la [tabla de tareas](harness/skills-por-tarea.md). Volvé a evaluar las condiciones al cambiar de operación, aunque sigas en el mismo directorio.
 
-Para decidir alcance o incorporar una tecnología, consultá los [acuerdos del proyecto](harness/memory/proyecto.md). El pedido vigente del usuario puede actualizarlos. Los archivos `AGENTS_DRAFT.md` y `DRAFT_AGENTS.md` son material de referencia de otro producto. Consultalos únicamente cuando toque preparar instrucciones específicas de un área.
+Al iniciar o retomar el desarrollo, contrastá el [estado actual](harness/context-session/actual.md) con los archivos de la tarea. Para decidir alcance o incorporar una tecnología, consultá los [acuerdos del proyecto](harness/memory/proyecto.md). El pedido vigente del usuario puede actualizarlos.
 
 ## Instrucciones por directorio
 
@@ -17,7 +17,7 @@ Antes de intervenir en un directorio, leé su guía además de esta. Si una tare
 | [Frontend](frontend/AGENTS.md) | Diseñar, implementar o verificar lo que ve y puede hacer un dueño o cuidador en la web. |
 | [Backend](backend/AGENTS.md) | Trabajar sobre un contrato HTTP, una regla de negocio, acceso a datos o permisos. Para cambios de contrato, revisá también cómo los consume el frontend. |
 | [Documentación](docs/AGENTS.md) | Especificar un comportamiento del producto o explicar una decisión técnica al equipo. |
-| [Harness](harness/AGENTS.md) | Mantener las instrucciones de los agentes, la selección de skills o la continuidad entre sesiones. |
+| [Harness](harness/AGENTS.md) | Mantener el flujo de ejecución, la selección de skills o la continuidad entre sesiones. |
 
 ## Criterios compartidos al implementar
 

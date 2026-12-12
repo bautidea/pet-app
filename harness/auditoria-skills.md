@@ -1,6 +1,12 @@
 # Auditoría de las skills de pet-app
 
-Revisión del 3 de diciembre de 2026. Se encontraron 34 paquetes y 385 archivos. Los 34 puntos de entrada tienen YAML legible, nombre único coincidente con la carpeta y descripción. El [catálogo del proyecto](../README.md#skills-del-proyecto) completa el propósito de las 20 skills seleccionadas. Las tablas siguientes determinan cuáles conviene cargar y bajo qué condiciones. El selector enlazado desde AGENTS.md define la activación por rol y tarea para agentes que leen las instrucciones del proyecto.
+La revisión del 3 de diciembre de 2026 abarcó 34 paquetes y 385 archivos. Los 34 puntos de entrada tenían YAML legible, nombre único coincidente con la carpeta y descripción. Las tablas de selección recogen esa evaluación original. El [catálogo del proyecto](../docs/skills-del-proyecto.md) explica el aporte de las skills principales y el [selector](.skills/using-superpowers/SKILL.md) consulta las [condiciones vigentes por tarea](skills-por-tarea.md).
+
+## Incorporación del 12 de diciembre de 2026
+
+[github-readme-generator](.skills/github-readme-generator/SKILL.md) incorpora la creación, actualización y auditoría de README. El paquete contiene instrucciones en Markdown, cuatro referencias y su licencia. Las guías piden justificar comandos y ejemplos con archivos del proyecto, proteger los datos privados y revisar los enlaces. Las plantillas de insignias usan direcciones de ejemplo que requieren evidencia del repositorio antes de publicarse.
+
+En pet-app, cada README de área describe su propio alcance. Las instrucciones para ejecutar un servicio se agregan cuando existe una forma comprobable de iniciarlo. Una consulta que sólo usa el README como fuente sigue las reglas de la tarea solicitada.
 
 ## Selección principal
 
@@ -24,7 +30,7 @@ Revisión del 3 de diciembre de 2026. Se encontraron 34 paquetes y 385 archivos.
 | better-auth-security-best-practices | Condicional al mismo proveedor. Revisar controles del proveedor. Las reglas de acceso de negocio a perfiles y reservas necesitan además pruebas propias. |
 | webapp-testing | Playwright para recorridos de navegador contra una app local. El helper acepta comandos de shell y los ejemplos capturan consola o pantallas. Usar servidor conocido, cuentas de prueba y evidencias redactadas. |
 | api-design-principles | Contratos REST compartidos. La plantilla de FastAPI usa datos de ejemplo, hosts abiertos y operaciones sin autorización. Usarla como referencia de formato. |
-| python-testing-patterns | Pruebas con pytest para backend y QA. Aislar fixtures y conexiones antes de preparar o limpiar datos. |
+| python-testing-patterns | Pruebas con pytest para verificar el backend. Aislar fixtures y conexiones antes de preparar o limpiar datos. |
 | shadcn | Componentes y configuración de shadcn/ui. Se retiraron la invocación de shell al cargar y la preautorización de la CLI. |
 
 ## Las otras 14 skills
@@ -52,8 +58,8 @@ Revisión del 3 de diciembre de 2026. Se encontraron 34 paquetes y 385 archivos.
 - En design/scripts/icon/generate.py y los generadores de logo e identidad corporativa, la preparación de credenciales lee archivos de entorno y la generación usa un proveedor externo. El riesgo es usar credenciales ajenas al proyecto y enviar contenido de la tarea. No se observó una transferencia durante la auditoría. Mantener el paquete fuera de la selección automática.
 - En webapp-testing/scripts/with_server.py, el parámetro del servidor pasa a un shell. El ejemplo examples/console_logging.py imprime y guarda el texto de consola sin filtrarlo. Para pet-app, comenzar con un servidor de pruebas ya iniciado. Evitar pasar entradas de usuarios al helper o guardar cookies, tokens o datos de dueños en evidencias.
 - Las instrucciones operativas están en inglés. Se conservaron nombres propios, identificadores y el alias chino de Bauhaus en styles.csv como dato de búsqueda. Las respuestas y la documentación para el equipo están en español.
-- Para invocar una skill, el futuro harness debe resolver su nombre exacto a harness/.skills/<nombre>/SKILL.md desde la raíz del proyecto. Leer los metadatos para seleccionar y luego el cuerpo de las skills elegidas. Resolver referencias desde el paquete. Leer Markdown no requiere importar módulos, cargar .env, ejecutar bloques de ejemplo, instalar plugins ni cargar archivos de otros agentes. Para herramientas invocables, definir por separado ejecutable, argumentos admitidos, directorio de trabajo, acceso a red y archivos de salida.
-- Escenarios de aceptación al ejecutar el futuro harness: una pregunta común aplica ambas skills de conversación; una nueva pantalla aplica ponytail, frontend-design y las especialidades pertinentes; un archivo JSON exclusivo del harness aplica writing-for-agents; una tarea sin proveedor de autenticación confirmado no activa create-auth. Probar también que un paquete inactivo o un nombre fuera del catálogo no ejecute nada.
+- El ejecutor lee `harness/.skills/<nombre>/SKILL.md` para cada coincidencia y resuelve las referencias desde el paquete. La lectura de instrucciones es independiente de la ejecución de herramientas. Para estas últimas, verificar el ejecutable, los argumentos, el directorio de trabajo, el acceso a red y los archivos de salida.
+- Para verificar cambios en la selección, seguir los [criterios de mantenimiento](AGENTS.md) y comprobar los casos de conversación, escritura de instrucciones y desarrollo de interfaz. Incluir una evaluación de proveedores de autenticación para comprobar que las skills de integración requieren una elección previa.
 
 Referencia del formato de los paquetes: [Agent Skills Specification](https://agentskills.io/specification).
 

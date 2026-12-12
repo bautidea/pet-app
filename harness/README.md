@@ -1,28 +1,34 @@
-# Guía de desarrollo de pet-app
+# Harness de pet-app
 
-El harness organiza el trabajo del agente que abre este proyecto. La entrada es [AGENTS.md](../AGENTS.md). Podés pedir una tarea en español, por ejemplo «definamos qué necesita ver un dueño en el perfil de un cuidador». El agente consulta el contexto, selecciona las skills locales y entrega el resultado que corresponde a ese pedido. Definir los datos de un perfil puede resolverse en documentación antes de crear una pantalla.
+El harness reúne las instrucciones que guían el desarrollo de pet-app. Un único ejecutor conserva el objetivo del pedido mientras consulta la documentación, selecciona las skills de cada tarea y comprueba el resultado.
 
-## Cómo se trabaja una tarea
+## Cómo iniciar una tarea
 
-1. **Recuperar el contexto.** Leé el [estado de la sesión](context-session/actual.md) y los [acuerdos](memory/proyecto.md) pertinentes. Ubicá los archivos que materializan el comportamiento actual. Si la sesión previa dejó una comprobación pendiente, retomála cuando sea relevante para el pedido vigente.
-2. **Delimitar la entrega.** Identificá quién necesita el cambio, qué podrá hacer al terminar y cómo comprobarlo. Para tareas técnicas, el resultado puede ser un contrato, una decisión documentada o una prueba que reproduzca un problema. Si el pedido abarca varios pasos, hacelos en incrementos verificables.
-3. **Resolver lo que falta.** Consultá primero la evidencia local. Si aún hay dos respuestas plausibles que cambian el resultado, aplicá `grill-with-docs`: explicá la diferencia práctica y preguntá por la decisión mínima. Mientras esperás, avanzá en lo independiente. Una opción sugerida adquiere estado de acuerdo cuando el usuario la confirma.
-4. **Asignar las skills por agente.** Ubicá cada etapa en la [distribución por agente](skills-por-agente.md) y aplicá el [selector](.skills/using-superpowers/SKILL.md) a la operación concreta. Un mismo agente puede cubrir varios perfiles en secuencia. Si el cambio cruza la interfaz y el servidor, backend define el contrato, frontend comprueba cómo consumirlo y QA verifica el resultado acordado. Incorporá una dependencia cuando el incremento la use y explicá qué resuelve.
-5. **Comprobar el resultado.** Usá la evidencia adecuada a la entrega. Para documentación, recorré sus enlaces y aplicá las reglas a un caso concreto. Para una API, comprobá una solicitud representativa y el error relevante. Para un recorrido ya implementado, verificá en el navegador qué puede hacer el usuario. Usá los comandos disponibles en el proyecto. Si algo falla, corregilo y repetí la comprobación o registrá el impedimento exacto.
-6. **Cerrar y dejar continuidad.** Informá en español qué cambió, cómo lo verificaste y qué queda abierto. Explicá un concepto full-stack cuando resulte necesario para entender la decisión. Si cambió el estado del desarrollo, actualizá la nota de sesión con el resultado, la evidencia y el punto desde el que continuar.
+Abrí `pet-app/` y describí la tarea en el chat. El [AGENTS.md raíz](../AGENTS.md) es el punto de entrada para pedidos como este.
 
-## Qué se conserva entre sesiones
+> A partir del plan de trabajo, compará dos perfiles ficticios para un dueño que necesita cuidado para un perro grande. Indicá qué dato le permite elegir y qué falta definir.
 
-| Archivo | Cuándo escribir |
+El [plan de trabajo](../docs/plan-de-trabajo.md#primera-entrega-técnica) usa el tamaño del perro como ejemplo. El resultado esperado es una comparación que identifique al cuidador que admite perros grandes y deje abierta la decisión sobre los campos definitivos del perfil.
+
+## Cómo se eligen las skills
+
+El [selector](.skills/using-superpowers/SKILL.md) consulta la [tabla de tareas](skills-por-tarea.md) cada vez que cambia la operación. Al definir una respuesta HTTP corresponde `api-design-principles`. Al editar código TSX se combinan `ponytail` y `typescript-best-practices`. Para comprobar el recorrido en el navegador se aplica `webapp-testing`.
+
+Al crear o actualizar un README, [github-readme-generator](.skills/github-readme-generator/SKILL.md) contrasta las instrucciones y los ejemplos con los archivos del proyecto. Si pedís una auditoría, devuelve los hallazgos y las correcciones sugeridas.
+
+## Dónde consultar cada decisión
+
+| Documento | Qué contiene |
 | --- | --- |
-| [Acuerdos del proyecto](memory/proyecto.md) | Cuando el usuario confirma o modifica un criterio que seguirá aplicando. Anotá qué se decidió, por qué y qué propuesta reemplaza, si corresponde. Si ya existe una especificación de ese tema, enlazala. |
-| [Estado de la sesión](context-session/actual.md) | Cuando un avance, bloqueo o verificación cambie el próximo paso. Reemplazá la información superada y conservá los pendientes relevantes. Al confirmar una decisión duradera, enlazá el acuerdo. |
-| [Selector](.skills/using-superpowers/SKILL.md) y [auditoría](auditoria-skills.md) | El selector determina la activación. Consultá la auditoría al evaluar cobertura o revisar una incorporación. |
+| [Lineamientos originales](contexto-inicial-me.md) | Primera lectura del ejecutor. Define el objetivo del producto, el stack de referencia y el desarrollo progresivo. |
+| [Flujo de trabajo](workflow.md) | Pasos para delimitar la entrega, resolver dudas y verificar el resultado. |
+| [Acuerdos del proyecto](memory/proyecto.md) | Decisiones posteriores aprobadas por el usuario y cuestiones pendientes. |
+| [Estado de la sesión](context-session/actual.md) | Último avance y punto de partida para retomar el trabajo. |
+| [Catálogo de skills](../docs/skills-del-proyecto.md) | Aporte de las skills principales, agrupadas por tipo de tarea. |
+| [Auditoría de skills](auditoria-skills.md) | Evaluación de los paquetes locales y precauciones de uso. |
 
-Guardá sólo información del proyecto necesaria para continuar. Los ejemplos de dueños, cuidadores o mascotas deben usar datos ficticios. El registro de sesión puede referenciar una prueba por su nombre sin copiar datos personales ni credenciales.
+Las guías de [frontend](../frontend/AGENTS.md), [backend](../backend/AGENTS.md), [documentación](../docs/AGENTS.md) y [mantenimiento del harness](AGENTS.md) detallan las convenciones de cada área.
 
-## Por qué este diseño encaja con pet-app
+## Referencias de diseño
 
-OpenAI documentó que un archivo de entrada breve permite dirigir al agente a las fuentes pertinentes del repositorio. En pet-app ya existe un selector por rol y tarea. Mantener una única tabla de activación permite que una corrección allí alcance a frontend, backend y QA. [Experiencia de OpenAI con Codex](https://openai.com/index/harness-engineering/)
-
-Anthropic observó dos problemas al desarrollar entre sesiones: intentar implementar demasiadas funciones de una vez y dar por terminado trabajo pendiente. En pet-app, cada incremento tiene un resultado comprobable y la nota de sesión conserva la evidencia y las preguntas abiertas. Esto permite empezar por definir el producto aun antes de contar con servicios ejecutables. [Investigación de Anthropic](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
+La entrada breve que dirige a documentación específica sigue la [experiencia de OpenAI con Codex](https://openai.com/index/harness-engineering/). La nota de sesión y la verificación por incrementos se apoyan en el [trabajo de Anthropic sobre continuidad entre sesiones](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents).

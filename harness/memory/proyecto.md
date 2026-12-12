@@ -6,18 +6,13 @@ El dueño necesita encontrar a alguien que cuide temporalmente a su mascota dura
 
 El primer canal es la web. Se evalúa convertirla en una aplicación web progresiva (PWA). El desarrollo avanza en pasos que el usuario pueda seguir y verificar. Cada incorporación al stack debe responder a una necesidad del paso actual. Al explicar una decisión técnica, relacioná la herramienta con la parte del recorrido que hace posible.
 
-## Propuestas que se evaluarán al necesitarlas
+El 12 de diciembre de 2026 se acordó que un único ejecutor lleve cada pedido de principio a fin para conservar el contexto entre operaciones. El [flujo de trabajo](../workflow.md) indica cómo aplicar la documentación y seleccionar las skills por tarea.
 
-El [planteo inicial](../../README.md#contexto-inicial) reúne los candidatos. Esta tabla indica qué pregunta abre cada evaluación.
+## Stack de referencia
 
-| Cuando el incremento requiera… | Propuesta y decisión pendiente |
-| --- | --- |
-| Implementar una pantalla | Vite, React y TypeScript para el cliente. Evaluar shadcn/ui y Tailwind CSS según los componentes necesarios. |
-| Editar un formulario o consultar datos remotos | React Hook Form para formularios y TanStack Query para datos del servidor. Considerar Zustand sólo si hay estado propio del cliente cuya complejidad lo justifique. |
-| Exponer datos y persistirlos | Python con FastAPI y Supabase Postgres. Al evaluar Drizzle ORM y Drizzle Kit, definir qué servicio accederá a los datos y cuál será responsable del esquema y las migraciones. |
-| Identificar usuarios | Elegir entre Supabase Auth y Better Auth según los flujos de acceso requeridos y el servicio responsable de la sesión. |
-| Incorporar comportamiento PWA | Definir primero qué necesita poder hacer el usuario. Workbox es candidato para la implementación y Lighthouse para las auditorías aplicables. |
-| Desplegar un incremento | Evaluar Docker y Railway, incluida la distribución del frontend y el backend en servicios. |
+El 12 de diciembre de 2026 el usuario estableció los [lineamientos originales](../contexto-inicial-me.md) como referencia prioritaria. El [README raíz](../../README.md#stack-tecnológico-previsto) presenta el stack completo. Su validación técnica puede dar lugar a propuestas. Para cambiar una tecnología hace falta la aprobación expresa del usuario. Registrá aquí la fecha, el alcance y el motivo de cada cambio aprobado y conservá el documento original.
+
+El [plan de trabajo](../../docs/plan-de-trabajo.md#decisiones-técnicas-por-entrega) organiza la incorporación progresiva de las herramientas. Queda por elegir entre Supabase Auth y Better Auth, definir cómo integrar Drizzle ORM y Drizzle Kit con el backend en Python y concretar la distribución de los servicios en Railway.
 
 ## Decisiones de alcance abiertas
 
