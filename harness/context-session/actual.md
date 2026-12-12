@@ -12,6 +12,6 @@ Se incorporó `github-readme-generator` a la tabla de tareas. Los README de la [
 
 ## 12 de diciembre de 2026 · Plan de desarrollo
 
-El [plan de trabajo](../../docs/plan-de-trabajo.md) propone comparar dos perfiles, conectar la web con el servidor y la base, y probar un pedido entre dos cuentas. El caso por horas y la respuesta dentro de la web son propuestas. Todavía no hay código de aplicación en frontend ni backend.
+Quedaron aprobadas las [seis secciones del plan de desarrollo](../memory/proyecto.md#plan-de-desarrollo-acordado). Todavía no hay código de aplicación en frontend ni backend.
 
-**Al retomar el plan**, confirmar la modalidad y hasta dónde llega el primer recorrido. Con el caso elegido, definir dónde se presta el cuidado y qué información permite al dueño elegir entre dos perfiles ficticios. Usar esa comparación para validar el primer boceto.
+**Próximo paso · Etapa 1.** Retomar la [sección 6 del plan](../../docs/plan-de-trabajo.md#6-por-dónde-empezamos) para elegir la modalidad y el lugar del cuidado. Acordar qué permite comparar dos perfiles y hasta dónde llega la primera versión. La [decisión sobre persistencia](../../docs/plan-de-trabajo.md#qué-resolver-antes-de-la-primera-migración) corresponde a la etapa 5.

@@ -10,6 +10,8 @@ Identificá qué pide el usuario y qué resultado permitiría darlo por cumplido
 
 Si falta una decisión que cambia el resultado, aplicá `grill-with-docs`. Explicá qué depende de esa decisión, preguntá lo mínimo necesario y avanzá con lo que pueda resolverse de forma independiente.
 
+Al iniciar o retomar el desarrollo de la aplicación, consultá el [plan completo de seis secciones](memory/proyecto.md#plan-de-desarrollo-acordado). Ubicá el incremento en el [roadmap](../docs/plan-de-trabajo.md#las-diez-etapas), seguí el [ciclo de trabajo](../docs/plan-de-trabajo.md#ciclo-de-trabajo-por-incremento) y contrastá el resultado con el criterio de la etapa antes de marcarla como completada.
+
 ## 2. Ejecutar por operación
 
 Dividí el pedido en los pasos necesarios para alcanzar el resultado. Ordenalos por sus dependencias. Una corrección de texto puede resolverse en un paso. Un cambio de contrato requiere revisar qué envía el cliente, qué acepta el servidor y cómo se refleja la respuesta en la interfaz.
