@@ -6,7 +6,9 @@ El dueño necesita encontrar a alguien que cuide temporalmente a su mascota dura
 
 El primer canal es la web. Se evalúa convertirla en una aplicación web progresiva (PWA). El desarrollo avanza en pasos que el usuario pueda seguir y verificar. Cada incorporación al stack debe responder a una necesidad del paso actual. Al explicar una decisión técnica, relacioná la herramienta con la parte del recorrido que hace posible.
 
-El 12 de diciembre de 2026 se acordó que un único ejecutor lleve cada pedido de principio a fin para conservar el contexto entre operaciones. El [flujo de trabajo](../workflow.md) indica cómo aplicar la documentación y seleccionar las skills por tarea.
+El 12 de diciembre de 2026 se acordó que un único ejecutor lleve cada pedido de principio a fin para conservar el contexto entre operaciones. El [flujo de trabajo](../../../general-harness/workflow.md) indica cómo aplicar la documentación y seleccionar las skills por tarea.
+
+El 13 de diciembre de 2026 se aprobó utilizar la copia hermana `general-harness`. El stack, el plan, las guías de área y la memoria del proyecto siguen en pet-app.
 
 ## Plan de desarrollo acordado
 

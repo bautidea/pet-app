@@ -1,9 +1,5 @@
-# Mantenimiento del harness
+# Mantenimiento local de pet-app
 
-Aplicá las [instrucciones de la raíz](../AGENTS.md). Mantené una sola fuente para cada regla.
+Aplicá la [entrada local](../AGENTS.md). Conservá los [lineamientos originales](contexto-inicial-me.md) y registrá cambios aprobados en los [acuerdos](memory/proyecto.md). Mantené el estado compartido en [actual.md](context-session/actual.md) y el detalle privado según la [guía de sesiones](context-session/README.md).
 
-- Si cambia el orden de ejecución, el criterio de cierre o la continuidad entre sesiones, actualizá el [flujo](workflow.md).
-- Si cambia **cuándo** se aplica una skill, editá la fila correspondiente en [skills por tarea](skills-por-tarea.md). Si cambia **cómo** se combinan o cargan las skills, ajustá el [selector](.skills/using-superpowers/SKILL.md). Consultá la [auditoría](auditoria-skills.md) al evaluar un paquete nuevo.
-- Para una convención específica de frontend, backend o documentación, actualizá la guía del directorio correspondiente. En las instrucciones internas, indicá cuándo actuar, qué hacer y qué resultado comprobar.
-
-Al cambiar la selección, comprobá que cada paquete local figure una sola vez en la tabla y que su nombre coincida con el directorio y el campo `name`. Verificá los enlaces desde la raíz. Ensayá un caso que active la regla, otro que la deje fuera y un cambio de operación dentro de la misma tarea. Distinguí las comprobaciones documentales de las pruebas de la aplicación.
+Las reglas específicas se mantienen en las guías de cada área. El [flujo](../../general-harness/workflow.md), la [tabla](../../general-harness/skills-por-tarea.md) y los paquetes se mantienen en el central. Para cambios compartidos, seguí su [guía](../../general-harness/AGENTS.md) y probá los demás consumidores antes de integrar.

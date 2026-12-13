@@ -4,9 +4,9 @@ Aplicá las [instrucciones de la raíz](../AGENTS.md) al trabajo dentro de `back
 
 ## API y reglas de negocio
 
-Consultá las [skills por tarea](../harness/skills-por-tarea.md) al pasar de definir el contrato a implementar una consulta o escribir pruebas. Para una regla de negocio que se resuelve en memoria, aplicá las condiciones de código y las propias del lenguaje utilizado.
+Consultá las [skills por tarea](../../general-harness/skills-por-tarea.md) al pasar de definir el contrato a implementar una consulta o escribir pruebas. Para una regla de negocio que se resuelve en memoria, aplicá las condiciones de código y las propias del lenguaje utilizado.
 
-- Si cambia una ruta, definí el método, los datos de entrada, la respuesta y el error que debe reconocer el cliente. Revisá el uso de ese contrato en el [frontend](../frontend/AGENTS.md#integración-y-verificación). Incluí filtros o paginación cuando el caso de uso los requiera.
+- Para los contratos de pet-app, partí de REST. Si cambia una ruta, definí el método, los datos de entrada, la respuesta y el error que debe reconocer el cliente. Revisá el uso de ese contrato en el [frontend](../frontend/AGENTS.md#integración-y-verificación). Incluí filtros o paginación cuando el caso de uso los requiera.
 - Validá entradas HTTP y respuestas de servicios externos en el punto donde ingresan. Mantené la regla de negocio comprobable por separado del manejo de HTTP. En Python, anotá los tipos de las funciones públicas. Si se usa FastAPI con E/S asíncrona, elegí clientes compatibles para evitar bloquear otras solicitudes.
 - Para operaciones restringidas, obtené la identidad de la sesión validada y comprobá el permiso sobre el recurso. Por ejemplo, si una tarea permite editar el perfil propio, verificá también qué ocurre al intentar editar el de otro cuidador. La elección del proveedor de autenticación sigue en los [acuerdos del proyecto](../harness/memory/proyecto.md).
 

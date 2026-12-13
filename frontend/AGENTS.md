@@ -4,7 +4,7 @@ Aplicá las [instrucciones de la raíz](../AGENTS.md) al trabajo dentro de `fron
 
 ## Pantallas y estado
 
-Consultá las [skills por tarea](../harness/skills-por-tarea.md) al pasar del diseño a la implementación y a la verificación. Combiná las condiciones de interfaz, lenguaje e integración que correspondan al cambio. Por ejemplo, corregir un tipo en un archivo TSX requiere revisar TypeScript aunque el aspecto de la pantalla siga igual.
+Consultá las [skills por tarea](../../general-harness/skills-por-tarea.md) al pasar del diseño a la implementación y a la verificación. Combiná las condiciones de interfaz, lenguaje e integración que correspondan al cambio. Por ejemplo, corregir un tipo en un archivo TSX requiere revisar TypeScript aunque el aspecto de la pantalla siga igual.
 
 - Al trabajar con shadcn/ui, revisá primero los componentes configurados en el proyecto.
 - Mantené junto al componente el estado de una interacción simple, como una sección expandida. Usá React Hook Form para editar y validar formularios y TanStack Query para leer y actualizar datos del servidor. Reservá Zustand para estado exclusivo del cliente cuando la interacción sea compleja o el caso quede fuera del alcance de TanStack Query. Evitá mantener dos copias editables del mismo perfil.

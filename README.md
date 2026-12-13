@@ -2,7 +2,7 @@
 
 pet-app es un proyecto de aplicación web para conectar a dueños de mascotas con cuidadores durante una salida de unas horas o un viaje. El objetivo es que el dueño pueda comparar qué servicio ofrece cada cuidador, en qué condiciones y qué experiencias comparten otros usuarios.
 
-**Estado actual.** El repositorio contiene el plan de trabajo y el harness que guía el desarrollo. El frontend y el backend están en etapa de diseño.
+**Estado actual.** El repositorio contiene el plan de trabajo y la integración con el harness compartido. El frontend y el backend están en etapa de diseño.
 
 ## Contexto inicial
 
@@ -43,4 +43,4 @@ Los [acuerdos del proyecto](harness/memory/proyecto.md#stack-de-referencia) regi
 ## Skills del proyecto
 
 El [catálogo de 21 skills](docs/skills-del-proyecto.md) explica qué aporta cada una en tareas de documentación, diseño, desarrollo y pruebas.
-La [tabla de tareas](harness/skills-por-tarea.md) indica cuándo usar cada uno de los 35 paquetes locales e identifica los dos inactivos.
+Para trabajar con el harness ubicá `general-harness/` junto a `pet-app/`. La [tabla compartida](../general-harness/skills-por-tarea.md) define la selección y las exclusiones. Los enlaces al central se resuelven en disco.
