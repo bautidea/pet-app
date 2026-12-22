@@ -18,6 +18,8 @@ Antes de implementar la consulta hay que acordar qué campos son públicos. Para
 
 ## Estado del desarrollo
 
-El servicio y las migraciones están pendientes de implementación. El [stack previsto](../README.md#stack-tecnológico-previsto) incluye Python con FastAPI, Supabase Postgres, Drizzle ORM y Drizzle Kit. Antes de la primera migración queda por definir cómo integrar Drizzle ORM con el servicio en Python y desde dónde ejecutar Drizzle Kit.
+El servicio y las migraciones están pendientes de implementación. En la etapa 5, FastAPI consultará Supabase Postgres con SQLAlchemy 2.0 y Psycopg 3 en modo asíncrono. Alembic gestionará el único historial de migraciones.
+
+La variable `DATABASE_URL` será privada del backend. Usaremos conexión directa con IPv6 y Session Pooler si la red solo permite IPv4 y no hay acceso directo. El [plan de persistencia](../docs/plan-de-trabajo.md#persistencia-del-mvp) detalla cómo dimensionar el pool de SQLAlchemy y verificar el acceso desde Railway.
 
 El [plan técnico](../docs/plan-de-trabajo.md#decisiones-técnicas-por-entrega) organiza las decisiones por entrega. La [guía de backend](AGENTS.md) reúne los criterios para validar entradas, comprobar permisos y probar la persistencia.

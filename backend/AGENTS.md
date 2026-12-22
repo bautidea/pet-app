@@ -12,6 +12,6 @@ Consultá las [skills por tarea](../../general-harness/skills-por-tarea.md) al p
 
 ## Persistencia y pruebas
 
-Antes del primer cambio de esquema en Supabase Postgres, consultá los [acuerdos técnicos](../harness/memory/proyecto.md#stack-de-referencia) sobre la integración de Drizzle ORM con Python y la ejecución de Drizzle Kit. Si falta una decisión necesaria para la tarea, aplicá `grill-with-docs`. Conservá un único historial de migraciones con Drizzle Kit. Revisá el cambio generado y probalo sobre una base aislada con datos representativos de la versión anterior cuando existan.
+Antes de cambiar el esquema o configurar el acceso a Supabase Postgres, seguí el [plan de persistencia del MVP](../docs/plan-de-trabajo.md#persistencia-del-mvp). Usá SQLAlchemy 2.0 con Psycopg 3 en modo asíncrono y conservá un único historial de migraciones con Alembic. Revisá cada migración y probala en una base aislada con datos representativos de la versión anterior cuando existan.
 
 Para una regla de dominio, verificá el resultado con entradas concretas y sin depender de la red. Para un endpoint, comprobá una solicitud válida y el rechazo relevante a través de HTTP. Si la garantía depende de una restricción o un permiso de PostgreSQL, comprobala con la base de pruebas y el rol correspondiente. Registrá qué caso pasó y qué quedó pendiente si el servicio todavía no se puede ejecutar.

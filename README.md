@@ -1,12 +1,12 @@
 # pet-app
 
-pet-app es un proyecto de aplicación web para conectar a dueños de mascotas con cuidadores durante una salida de unas horas o un viaje. El objetivo es que el dueño pueda comparar qué servicio ofrece cada cuidador, en qué condiciones y qué experiencias comparten otros usuarios.
+pet-app es un proyecto web para conectar a dueños de mascotas con cuidadores. El [piloto](docs/plan-de-trabajo.md#modelo-de-servicio) comenzará con paseos de perros en Bahía Blanca. El objetivo es que el dueño pueda comparar qué servicio ofrece cada cuidador, en qué condiciones y qué experiencias comparten otros usuarios.
 
 **Estado actual.** El repositorio contiene el plan de trabajo y la integración con el harness compartido. El frontend y el backend están en etapa de diseño.
 
 ## Contexto inicial
 
-El [plan de trabajo](docs/plan-de-trabajo.md#primera-entrega-técnica) propone empezar con dos perfiles ficticios. Si un dueño necesita cuidado para un perro grande y solo uno de los cuidadores lo admite, ¿puede identificarlo desde el celular y explicar qué dato le permitió elegir?
+El [plan de trabajo](docs/plan-de-trabajo.md#primera-entrega-técnica) propone empezar con dos perfiles ficticios de paseadores. Si un dueño necesita un paseo para un perro grande y solo uno de los paseadores lo admite, ¿puede identificarlo desde el celular y explicar qué dato le permitió elegir?
 
 La primera entrega técnica propone seguir esa condición desde la base de datos hasta la pantalla. La prueba consiste en cambiarla en la base y recargar el perfil. El dueño debería ver el dato actualizado, incluso después de reiniciar el servidor.
 
@@ -21,7 +21,7 @@ La primera entrega técnica propone seguir esa condición desde la base de datos
 
 ## Stack tecnológico previsto
 
-Los [lineamientos originales](harness/contexto-inicial-me.md) definen el stack de referencia. El desarrollo empieza por la web y contempla una aplicación web progresiva (PWA). Cada herramienta se incorporará cuando la funcionalidad en desarrollo la necesite.
+Los [lineamientos originales](harness/contexto-inicial-me.md) describen el punto de partida. El desarrollo empieza por la web y contempla una aplicación web progresiva (PWA). Cada herramienta se incorporará cuando la funcionalidad en desarrollo la necesite.
 
 | Área | Tecnología y uso previsto |
 | --- | --- |
@@ -31,8 +31,8 @@ Los [lineamientos originales](harness/contexto-inicial-me.md) definen el stack d
 | Estado del cliente | Zustand solo para estado que vive en el frontend, cuando una interacción compleja requiere gestionarlo o el caso queda fuera del alcance de TanStack Query. |
 | Componentes y estilos | shadcn/ui con Tailwind CSS. |
 | Backend | Python con FastAPI para la API y las reglas de negocio. |
-| Base de datos | Supabase Postgres. |
-| Acceso a datos y migraciones | Drizzle ORM para el acceso a datos y Drizzle Kit para las migraciones del esquema. |
+| Base de datos | Supabase Postgres mediante [conexión directa o Session Pooler según la red](docs/plan-de-trabajo.md#persistencia-del-mvp). |
+| Acceso a datos y migraciones | SQLAlchemy 2.0 con Psycopg 3 para consultas asíncronas y pool de conexiones. Alembic para migraciones. |
 | Autenticación | Supabase Auth o Better Auth. La elección del proveedor sigue abierta. |
 | PWA | Workbox para la implementación y Chrome Lighthouse para las auditorías. |
 | Contenedores | Docker. |

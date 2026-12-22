@@ -18,4 +18,12 @@ Quedaron aprobadas las [seis secciones del plan de desarrollo](../memory/proyect
 
 La selección y el flujo se consultan desde `../general-harness/` relativo a la raíz Git. Para retomar una conversación específica usá la [guía de sesiones](README.md). Se mantiene la etapa 1.
 
-**Próximo paso · Etapa 1.** Retomar la [sección 6 del plan](../../docs/plan-de-trabajo.md#6-por-dónde-empezamos) para elegir la modalidad y el lugar del cuidado. Acordar qué permite comparar dos perfiles y hasta dónde llega la primera versión. La [decisión sobre persistencia](../../docs/plan-de-trabajo.md#qué-resolver-antes-de-la-primera-migración) corresponde a la etapa 5.
+## 18 de diciembre de 2026 · Persistencia aprobada para el MVP
+
+Se actualizó el [stack aprobado](../memory/proyecto.md#stack-de-referencia). La [implementación de persistencia](../../docs/plan-de-trabajo.md#persistencia-del-mvp) sigue prevista para la etapa 5. No se instalaron dependencias ni se configuró Supabase.
+
+## 21 de diciembre de 2026 — Modelo de servicio definido
+
+El usuario respondió las cinco preguntas. Consultá los [acuerdos](../memory/proyecto.md#modelo-de-servicio-acordado) y el [caso de paseo en Bahía Blanca](../../docs/plan-de-trabajo.md#modelo-de-servicio).
+
+Se acordaron los [perfiles y las condiciones del paseo](../../docs/plan-de-trabajo.md#perfiles-y-condiciones-del-paseo). Seguimos en la etapa 1. El usuario confirmó las [reglas de reserva y visibilidad](../../docs/plan-de-trabajo.md#solicitudes-y-cupos). Retomar por exclusividad de paseos individuales, capacidad y pedidos que exceden el cupo. Precisar seguimiento del piloto, comparación de perfiles, cobertura, búsqueda, coordinación, cancelación y cierre de la prueba. Los pagos siguen previstos para una etapa posterior.

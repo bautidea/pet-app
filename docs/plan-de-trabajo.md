@@ -2,7 +2,7 @@
 
 **Plan aprobado el 12 de diciembre de 2026.** Vamos a desarrollar una funcionalidad por vez, desde la decisión del usuario hasta la prueba de que funciona de punta a punta. La primera será comparar dos perfiles de cuidadores. Empezamos por definir el caso y bocetar la experiencia. Después conectamos esas mismas vistas en React con FastAPI y Postgres.
 
-El producto contempla el cuidado por unas horas y durante un viaje. La modalidad inicial, el lugar del cuidado y el modo de contacto siguen abiertos. Los [acuerdos del proyecto](../harness/memory/proyecto.md) mantienen vigente el stack original.
+El [piloto](#modelo-de-servicio) comienza con paseos de perros en Bahía Blanca. La primera entrega permitirá comparar dos paseadores. En la etapa 8 incorporaremos las solicitudes y respuestas dentro de la web. Los [acuerdos del proyecto](../harness/memory/proyecto.md) registran los cambios aprobados sobre el stack original.
 
 ## 1. Cómo desarrollan aplicaciones los profesionales
 
@@ -31,7 +31,7 @@ Adoptamos la tercera opción, el **desarrollo por cortes verticales**. Las prime
 
 ### Cómo se amplía la aplicación
 
-En un corte vertical seguimos una acción a través de las capas que necesita. El siguiente ejemplo supone que las solicitudes se resuelven dentro de la web. La publicación de una reseña dependerá de cómo se confirme que el cuidado ocurrió.
+En un corte vertical seguimos una acción a través de las capas que necesita. El dueño envía su solicitud por la web y el paseador responde por el mismo canal. La publicación de una reseña dependerá de cómo se confirme que el cuidado ocurrió.
 
 ```mermaid
 flowchart TD
@@ -67,8 +67,8 @@ Los [lineamientos originales](../harness/contexto-inicial-me.md) definen el stac
 | Python y FastAPI | Mantener | Etapa 4. Entregar los perfiles desde el servidor y aplicar las reglas de negocio. |
 | [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state) | Mantener | Etapa 4. Gestionar carga, errores y actualización de datos remotos. |
 | [Supabase Postgres](https://supabase.com/docs/guides/database/connecting-to-postgres) | Mantener | Etapa 5. Conservar perfiles y consultarlos desde FastAPI. |
-| Drizzle ORM | Revisar compatibilidad | Antes de la etapa 5. Acordar cómo accede Python a los datos. |
-| Drizzle Kit | Evaluar junto con el ORM | Etapa 5. Mantener un único historial de migraciones. |
+| SQLAlchemy 2.0 y Psycopg 3 | Aprobados para el MVP | Etapa 5. Consultar Supabase Postgres de forma asíncrona desde FastAPI. |
+| Alembic | Aprobado para el MVP | Etapa 5. Mantener un único historial de migraciones. |
 | [Docker](https://docs.railway.com/builds/dockerfiles) | Mantener | Etapa 6. Empaquetar los servicios para el primer despliegue. |
 | [Railway](https://docs.railway.com/deployments/monorepo) | Mantener | Etapa 6. Evaluar dos servicios, uno por directorio, y separar la configuración pública de las credenciales privadas. |
 | Supabase Auth o Better Auth | Elegir proveedor | Etapa 7. Identificar al usuario antes de permitir acciones privadas. |
@@ -77,16 +77,22 @@ Los [lineamientos originales](../harness/contexto-inicial-me.md) definen el stac
 | Workbox | Condicionado a la necesidad | Etapa 10. Evaluar el uso de un service worker para el funcionamiento sin conexión. |
 | Lighthouse | Revisar alcance | Auditar rendimiento y accesibilidad desde que exista una web ejecutable. |
 
-### Qué resolver antes de la primera migración
+### Persistencia del MVP
 
-Un ORM permite consultar tablas desde el lenguaje de la aplicación. Una migración registra un cambio en la estructura de esas tablas. [Drizzle ORM](https://orm.drizzle.team/docs/overview) trabaja en TypeScript. FastAPI ejecuta Python, por lo que el servicio no puede importar Drizzle directamente para consultar perfiles. [Drizzle Kit](https://orm.drizzle.team/docs/drizzle-kit-generate) sí puede generar SQL y [aplicarlo](https://orm.drizzle.team/docs/drizzle-kit-migrate) por separado.
+El 18 de diciembre de 2026 se aprobó mantener el esquema, las consultas y las migraciones en Python. Drizzle ORM requiere TypeScript, lo que obligaría a coordinar el esquema con las consultas de FastAPI en otro lenguaje. Usaremos [SQLAlchemy 2.0](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html) con Psycopg 3 para las consultas asíncronas y [Alembic](https://alembic.sqlalchemy.org/en/latest/) para versionar los cambios del esquema.
 
-| Alternativa para discutir | Ventaja | Costo |
-| --- | --- | --- |
-| Definir el esquema con Drizzle en TypeScript, migrar con Drizzle Kit y consultar con un controlador de PostgreSQL en Python. | Conserva las herramientas previstas para el esquema y las migraciones. | Cambia el papel previsto de Drizzle ORM. Hay que mantener las consultas Python compatibles con el esquema TypeScript. |
-| Usar [SQLAlchemy](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html) y [Alembic](https://alembic.sqlalchemy.org/en/latest/) en el backend. | Permite trabajar en Python tanto para consultar como para migrar. | Reemplaza Drizzle ORM y Drizzle Kit. Hay que aprender el flujo de migraciones de Alembic. |
+**Etapa 5.** FastAPI leerá `DATABASE_URL` en el servidor y usará una conexión cifrada con un rol de permisos mínimos. El navegador consultará la API. Para elegir la cadena de [conexión a Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres), verificar la red del entorno.
 
-Evaluaría primero la segunda alternativa para mantener juntos el esquema y las consultas en Python. Ambas requieren aprobación antes de cambiar el uso previsto de Drizzle. Podemos completar las etapas 1 a 4 sin elegir. La prueba de la opción elegida será crear una base vacía desde un solo historial de migraciones, cargar los dos perfiles y leerlos desde la web.
+| Entorno | Conexión |
+| --- | --- |
+| Desarrollo con IPv6 y backend persistente en Railway con IPv6 | Direct Connection, puerto 5432. |
+| Red solo IPv4 sin acceso directo | Session Pooler de Supavisor, puerto 5432. Usar la cadena específica del pooler. |
+
+SQLAlchemy reutilizará conexiones mediante un pool por proceso. Como punto de partida, evaluar `pool_size=5`, `max_overflow=5`, `pool_timeout=30` segundos y `pool_pre_ping=True`. Antes de fijar esos valores, multiplicar el máximo por proceso por la cantidad de procesos y réplicas. Reservar capacidad para migraciones y otras conexiones.
+
+Para cerrar la etapa, crear el esquema desde una base de prueba vacía con Alembic, cargar los dos perfiles ficticios y leerlos desde la web. Comprobar que un cambio en la base se refleja en el perfil y que la API omite los campos privados.
+
+**Etapa 6.** Habilitar [IPv6 saliente en Railway](https://docs.railway.com/networking/outbound-networking) para el servicio de FastAPI y verificar la conexión directa desde el contenedor desplegado.
 
 ### Autenticación
 
@@ -109,13 +115,13 @@ Si se prioriza la instalación, probarla en un teléfono y revisar el manifiesto
 | 5. Base de datos | Una condición modificada en Postgres se refleja en la web y se conserva al reiniciar el servicio. |
 | 6. Primer despliegue | Desde otro dispositivo se puede repetir la consulta en el entorno de prueba. |
 | 7. Usuarios y autenticación | Cada cuidador puede publicar y editar su perfil. El servidor rechaza cambios de terceros. |
-| 8. Solicitudes de cuidado | El dueño y el cuidador completan el intercambio por el canal acordado. |
+| 8. Solicitudes de cuidado | El dueño selecciona las mascotas. La aceptación confirma el servicio y compromete los cupos correspondientes. Un rechazo no genera reserva. |
 | 9. Piloto con usuarios | Dos participantes prueban el recorrido y registramos dónde se traban o interpretan cosas distintas. |
 | 10. Evolución y PWA | Priorizamos mejoras según el piloto y decidimos qué necesidad justificaría la PWA. |
 
 ### Primera entrega técnica
 
-Usamos dos perfiles ficticios con condiciones distintas. Por ejemplo, uno admite perros grandes y otro admite solo perros chicos. Una persona que necesita cuidado para un perro grande debería poder elegir al primero y explicar qué dato le permitió descartar al segundo. El tamaño sirve como ejemplo. Queda por definir qué condiciones importan en el caso elegido.
+Usamos dos perfiles ficticios de paseadores que ofrecen retiro en el mismo barrio. Por ejemplo, uno admite perros grandes y otro admite solo perros chicos. Una persona que necesita un paseo para un perro grande debería poder elegir al primero y explicar qué dato le permitió descartar al segundo. El tamaño sirve como ejemplo. Queda por definir qué condiciones importan en el caso elegido.
 
 | Etapa | Trabajo | Cómo comprobamos el resultado |
 | --- | --- | --- |
@@ -158,20 +164,20 @@ Una vez comprobada la persistencia, ensayar el despliegue con datos ficticios en
 
 ### Primera versión para probar con dos personas
 
-Para probar las etapas 7 a 9 usamos como ejemplo un cuidado de unas horas con solicitud y respuesta dentro de la web. Queda por acordar el canal, qué compromiso implica aceptar y cómo coordinan los detalles del encuentro.
+En las etapas 7 a 9 probamos una solicitud de paseo en la web. La aceptación confirma la [reserva](#solicitudes-y-cupos). Queda por acordar cómo se confirma el lugar de encuentro.
 
 | Etapa | Qué se agrega sobre la anterior | Prueba de aceptación propuesta |
 | --- | --- | --- |
 | 7. Cuenta y publicación | El cuidador se registra, inicia sesión, edita sus condiciones y publica el perfil. El dueño puede consultar el perfil publicado. | Con otra cuenta se puede leer lo publicado. El servidor impide modificar un perfil ajeno incluso si se intenta hacerlo desde fuera de la interfaz. |
-| 8a. Envío de una solicitud | El dueño identificado elige un perfil, indica cuándo necesita el cuidado y aporta los datos acordados de su mascota. El servidor valida y guarda el pedido. | El dueño ve el pedido pendiente y el cuidador elegido lo recibe. Un horario inválido se puede corregir. Un doble clic al enviar crea un solo pedido. |
-| 8b. Respuesta del cuidador | El cuidador revisa sus pedidos y acepta o rechaza. El dueño consulta el resultado al volver a abrir la web. | En dos sesiones independientes, ambas personas ven la misma respuesta después de recargar. Una tercera cuenta no puede leer ni responder el pedido. |
+| 8a. Envío de una solicitud | El dueño identificado elige paseador, modalidad y una o varias de sus mascotas. Indica si solicita el paseo para ahora o para una fecha y hora, y cómo se coordinará el encuentro. El servidor valida y guarda el pedido. | El dueño ve el pedido pendiente y el cuidador elegido lo recibe. Un horario inválido se puede corregir. Un doble clic al enviar crea un solo pedido. |
+| 8b. Respuesta del cuidador | El paseador acepta si hay disponibilidad para las mascotas seleccionadas o rechaza el pedido. El dueño consulta el resultado al volver a abrir la web. | En dos sesiones independientes, ambas personas ven la misma respuesta después de recargar. Una tercera cuenta no puede leer ni responder el pedido. |
 | 9. Piloto web | Publicar una versión de prueba con datos ficticios y cuentas separadas. Dar a cada participante una tarea, sin indicarle qué botones usar. | El dueño y el cuidador completan el recorrido desde dispositivos distintos. Se registra dónde se trabaron y si entendieron qué quedó acordado. |
 
 #### Guion para probar la versión completa
 
-1. Ana publica que cuida perros grandes. Bruno necesita cuidado para su perro el próximo sábado de 14 a 18. Entra desde el celular, compara los dos perfiles y elige a Ana.
+1. Ana publica que pasea perros grandes y ofrece retiro en el barrio de Bruno, en Bahía Blanca. Bruno busca un paseo para su perro grande el sábado por la mañana. Entra desde el celular, compara los dos perfiles y elige a Ana.
 2. Bruno envía el pedido. Antes de que Ana responda, Bruno cierra la sesión y vuelve a entrar. El pedido sigue pendiente.
-3. Ana lo acepta desde otro dispositivo. Bruno recarga y ve la respuesta para ese mismo horario. Repetimos con otro pedido que Ana rechaza y verificamos que el primero conserve su respuesta.
+3. Ana lo acepta desde otro dispositivo. Bruno recarga y ve la reserva confirmada para el perro y horario elegidos. Comprobamos que el cupo ocupado se cuenta una sola vez. Repetimos con otro pedido que Ana rechaza y verificamos que el primero conserve su respuesta.
 4. Probamos con una cuenta ajena y verificamos que el servidor le niegue el acceso a ambos pedidos.
 
 ### Etapa 10. Evolución y PWA
@@ -204,18 +210,68 @@ En cada entrega, automatizar la comprobación de tipos y las pruebas disponibles
 
 **Etapa 1. Definición del producto y alcance del MVP.** El producto mínimo viable es la primera versión que permite comprobar si el dueño y el cuidador pueden resolver una necesidad real de cuidado.
 
-> Hipótesis inicial. Un dueño necesita que alguien cuide a su perro durante una tarde. Compara cuidadores, elige uno, solicita el servicio y recibe una respuesta.
+### Modelo de servicio
 
-### Primera decisión sobre la modalidad
+El 21 de diciembre de 2026 se acordó comenzar con **paseos de perros en Bahía Blanca, provincia de Buenos Aires, Argentina**. La cobertura debe poder ampliarse a otras ciudades sin cambiar las reglas del paseo. Más adelante se evaluará incorporar otras especies.
 
-| Opción | Modalidad | Qué cambia en el primer recorrido |
-| --- | --- | --- |
-| A | El dueño lleva a su mascota a casa del cuidador por unas horas. | Comparar las condiciones del lugar y los horarios de entrega y retiro. |
-| B | El cuidador se traslada al domicilio del dueño por unas horas. | Averiguar si cubre la zona y cómo se coordina la visita. |
-| C | La mascota se queda con el cuidador durante varios días. | Contemplar noches, ingreso, retiro y condiciones de alojamiento. |
-| D | Incluir las tres modalidades desde el comienzo. | Distinguir los servicios y validar un recorrido completo por modalidad. |
+La web actúa como intermediaria. El dueño envía una solicitud y el paseador la acepta o rechaza por la web. El MVP queda sin procesamiento de pagos ni comisiones. Se prevé evolucionar hacia un marketplace transaccional. Al aceptar, el paseador confirma el servicio y compromete disponibilidad.
 
-La recomendación inicial es la opción A. La elección sigue abierta. Permite probar compatibilidad sin resolver pernoctes. Si los relatos muestran que el problema más frecuente es encontrar a alguien que se traslade, el primer boceto debería mostrar la zona que cubre cada cuidador. Si predominan los viajes, conviene empezar por una estadía.
+Después de los paseos incorporaremos el cuidado por horas en casa del cuidador. La guardería diurna y el alojamiento de uno o varios días ampliarán la duración de las estadías en ese domicilio. También se contemplan visitas y cuidado en casa del dueño, si este la ofrece para su propia mascota, y otras modalidades que surjan durante el desarrollo.
+
+### Perfiles y condiciones del paseo
+
+Una misma cuenta puede actuar como dueña y cuidadora. Cada dueño tiene un único perfil desde el que se pueden consultar los perfiles de sus mascotas. Cada perro tiene su propia ficha con fotos, raza, tamaño, edad y estado. La intención es que ambas partes puedan conocerse y evaluar la compatibilidad antes de acordar el paseo. Falta precisar qué incluye el estado y qué información se verifica.
+
+**Prueba propuesta.** Ana ofrece paseos y tiene dos perros. Desde la misma cuenta puede solicitar un paseo como dueña. Al consultar su perfil de dueña se distinguen los dos perros y se puede abrir la ficha de cada uno sin mezclar sus datos.
+
+| Decisión | Funcionamiento acordado |
+| --- | --- |
+| Compañía | El [paseador](../GLOSSARY.md) puede ofrecer paseos individuales, grupales o ambos y variar su oferta. El dueño elige entre las opciones disponibles. |
+| Entrega y devolución | El paseador puede ofrecer retiro y devolución a domicilio, un punto de encuentro que él establece o ambas opciones. Puede coordinar una alternativa distinta para cada perro según la zona y el recorrido. |
+| Momento | El dueño puede pedir un paseo para ahora o programarlo para un día y horario concretos. En ambos casos el paseador debe responder a la solicitud. |
+| Frecuencia | Empezamos con paseos puntuales. Los pedidos que se repiten con una frecuencia acordada quedan para una etapa posterior. |
+
+**Ejemplo de coordinación.** Ana pasa cerca de la casa de Bruno y puede retirar y devolver allí a su perro. Para otro dueño que vive lejos de ese recorrido, propone encontrarse en una plaza. Falta decidir cómo mostrar la cobertura y cómo acordar un cambio de punto después del pedido.
+
+### Solicitudes y cupos
+
+Desde el MVP se admiten paseos individuales y grupales. Al contratar, el dueño selecciona una o varias mascotas de su perfil. Puede solicitar otro paseo simultáneo o posterior para las que dejó fuera. La disponibilidad se controla por mascota y por paseador. Una reserva de dos perros ocupa dos lugares aunque haya una sola solicitud.
+
+El dueño expresa su conformidad al enviar la solicitud. Cuando el paseador la acepta, la reserva queda confirmada para las mascotas y el horario acordados. Ambas partes pueden pasar directamente a la coordinación del servicio. Si el paseador rechaza, el pedido no genera una reserva.
+
+Los dueños pueden consultar qué mascotas tienen reserva para ese paseo y cuáles están actualmente a cargo del paseador. Cada mascota enlaza a su ficha según los permisos de quien consulta. Al iniciar el paseo, la misma mascota sigue ocupando un solo lugar.
+
+**Casos de prueba propuestos para la etapa 8**
+
+| Situación | Resultado esperado |
+| --- | --- |
+| Bruno tiene tres perros. Pide un paseo grupal para Luna y Milo con Ana, que tiene tres lugares libres. | Al aceptar Ana, queda un lugar. Solo Luna y Milo aparecen en ese paseo. Bruno puede pedir otro paseo para Tito mientras los dos están paseando. |
+| Dos paseadores intentan confirmar a Luna en horarios superpuestos. | Solo una reserva puede quedar confirmada para Luna en ese intervalo. |
+| Dos solicitudes de un perro compiten por el último lugar del grupo. | Se confirma una sola. La otra parte debe poder identificar que ya no hay cupo. |
+| Un dueño consulta las mascotas de un grupo al que podría sumarse. | Puede abrir las fichas permitidas sin acceder a los pedidos ajenos, datos sensibles ni domicilios. |
+
+Queda por definir si un paseo individual permite varios perros de un mismo dueño, cómo se fijan duración y capacidad, qué ocurre si solo hay lugar para parte del pedido y cuándo se libera un cupo por cancelación.
+
+### Visibilidad de los perfiles
+
+| Información | Quién puede consultarla |
+| --- | --- |
+| Versión reducida del perfil del cuidador, servicios y reseñas | Visitantes y usuarios registrados. Falta acordar los campos públicos del perfil. |
+| Perfiles de dueño y de mascotas | Usuarios registrados, con las restricciones de las filas siguientes. |
+| Datos médicos o conductuales sensibles de las mascotas | Además del dueño, el cuidador involucrado en la solicitud correspondiente. |
+| Domicilio exacto | Se comparte con la contraparte tras la aceptación, solo si el servicio lo requiere. |
+
+Para probarlo, abrir el mismo perfil como visitante, como dueño registrado ajeno al pedido y como paseador involucrado. Comprobar también qué datos devuelve la API en cada caso. El enlace desde un grupo debe respetar los mismos permisos que el acceso directo a la ficha.
+
+### Coordinación y pagos
+
+Después de confirmar, el dueño quiere poder seguir la llegada del paseador, consultar su ubicación y conocer el tiempo estimado hasta el retiro. Falta definir qué parte se incluye en el piloto, quién ve la ubicación y durante qué intervalo.
+
+Para la futura etapa transaccional se contemplan dos momentos alternativos para cobrar al dueño, al contratar o al entregar el perro al paseador. El paseador recibiría el dinero al finalizar el servicio, una vez devuelto el perro. Queda por definir cómo se comprueba la devolución. El piloto sigue sin procesar pagos.
+
+### Primera comparación
+
+> Hipótesis para la primera comparación. Bruno necesita que retiren a su perro grande en su barrio. Ambos paseadores ofrecen retiro allí, pero solo Ana admite perros grandes. ¿Puede Bruno elegirla desde el celular y explicar qué dato le permitió decidir?
 
 ### Antes de programar
 
@@ -229,10 +285,8 @@ Cerramos la etapa 1 cuando podamos describir el caso elegido, los datos que perm
 
 | Momento | Qué resolver | Qué cambia |
 | --- | --- | --- |
-| Antes del boceto | ¿Dónde ocurre el cuidado y qué condiciones permiten decidir si el servicio sirve? | Cambian los datos a comparar. Por ejemplo, si el cuidador se traslada, importa saber si llega a la zona del dueño. |
+| Antes del boceto | ¿Qué datos permiten comparar paseadores? ¿Cómo se distingue el retiro disponible del que requiere consulta? | Define qué se muestra sobre la zona, las condiciones del paseo y el encuentro. |
 | Antes de publicar perfiles | ¿Qué datos declara el cuidador, cuáles se comprueban y quién los comprueba? | Determina qué se puede presentar como verificado y cómo se habilita una publicación. |
-| Antes de implementar el envío | ¿Se coordina fuera de la web o se envía una solicitud dentro de ella? | Si se elige contacto externo, el envío y la respuesta de la etapa 8 se reemplazan por un contacto autorizado. La prueba termina cuando se abre el canal acordado. |
-| Antes de aceptar pedidos | ¿Aceptar compromete un horario? ¿Cuántas mascotas admite el cuidador a la vez? | Si hay reserva, incluir disponibilidad, pedidos simultáneos y cancelación antes del piloto. Probar dos aceptaciones para el último cupo. |
+| Antes de implementar el envío | ¿Qué información de zona necesita el paseador para responder antes de conocer el domicilio exacto? | Define qué información viaja en la solicitud y quién puede verla. |
+| Antes de aceptar pedidos | ¿Cómo se fija el cupo de cada paseo y cómo se gestionan los cambios y cancelaciones? | Incluir disponibilidad, pedidos simultáneos y cancelación antes del piloto. Probar dos aceptaciones para el último cupo. |
 | Antes de incorporar reseñas reales | ¿Cómo se confirma que el cuidado ocurrió y quién puede opinar? | Si se exigen reseñas de cuidados realizados, incorporar el cierre del servicio y comprobar que un pedido rechazado no habilite una reseña. |
-
-Si se priorizan viajes, probar desde el primer boceto una estadía que cruza varias noches. Definir los horarios de ingreso y retiro y las condiciones de alojamiento. Si se incluyen ambas modalidades, repetir el recorrido completo con un ejemplo de cada una.
